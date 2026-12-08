@@ -1,9 +1,0 @@
-__pycache__/
-*.py[cod]
-.venv/
-voice/
-output/
-*.zip
-.env
-.env.*
-!.env.example
