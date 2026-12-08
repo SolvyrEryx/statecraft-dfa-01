@@ -1,0 +1,211 @@
+[
+  {
+    "kind": "intro",
+    "title": "How does a machine recognise a pattern?",
+    "narration": "How does a machine recognise a pattern? In this animation, we will build a deterministic finite automaton, or D F A, for binary strings that end with zero one.",
+    "minimum_seconds": 12,
+    "id": "00"
+  },
+  {
+    "kind": "language",
+    "title": "The language: strings ending in 01",
+    "narration": "Our alphabet contains zero and one. A string is accepted exactly when its last two symbols are zero followed by one. Zero one and one one zero one are accepted. Zero one zero and the empty string are rejected.",
+    "minimum_seconds": 16,
+    "id": "01"
+  },
+  {
+    "kind": "state",
+    "title": "Three states. One remembered suffix.",
+    "narration": "We use three states. Q zero is the start state: there is no useful suffix. Q one means the processed prefix ends in zero. Q two means it ends in zero one. Only Q two is accepting, shown by a double circle.",
+    "minimum_seconds": 19,
+    "id": "02"
+  },
+  {
+    "kind": "table",
+    "title": "One transition for every state and symbol",
+    "narration": "This transition table completely defines the D F A. Each state has exactly one next state for zero and one. From Q two, a zero goes to Q one, and a one returns to Q zero. Acceptance is checked only after the entire string is consumed.",
+    "minimum_seconds": 19,
+    "id": "03"
+  },
+  {
+    "kind": "run_start",
+    "title": "An accepted example",
+    "narration": "Now process one one zero one. We begin in Q zero, before consuming any input.",
+    "minimum_seconds": 7,
+    "word": "1101",
+    "consumed": 0,
+    "current": "q0",
+    "id": "04"
+  },
+  {
+    "kind": "step",
+    "title": "Read 1  /  step 1 of 4",
+    "narration": "Read one. Follow the highlighted transition from Q zero to Q zero. This is a self loop.",
+    "minimum_seconds": 6.5,
+    "word": "1101",
+    "consumed": 0,
+    "current": "q0",
+    "step": {
+      "index": 0,
+      "symbol": "1",
+      "from": "q0",
+      "to": "q0"
+    },
+    "id": "05"
+  },
+  {
+    "kind": "step",
+    "title": "Read 1  /  step 2 of 4",
+    "narration": "Read one. Follow the highlighted transition from Q zero to Q zero. This is a self loop.",
+    "minimum_seconds": 6.5,
+    "word": "1101",
+    "consumed": 1,
+    "current": "q0",
+    "step": {
+      "index": 1,
+      "symbol": "1",
+      "from": "q0",
+      "to": "q0"
+    },
+    "id": "06"
+  },
+  {
+    "kind": "step",
+    "title": "Read 0  /  step 3 of 4",
+    "narration": "Read zero. Follow the highlighted transition from Q zero to Q one. Advance the input pointer by one symbol.",
+    "minimum_seconds": 6.5,
+    "word": "1101",
+    "consumed": 2,
+    "current": "q0",
+    "step": {
+      "index": 2,
+      "symbol": "0",
+      "from": "q0",
+      "to": "q1"
+    },
+    "id": "07"
+  },
+  {
+    "kind": "step",
+    "title": "Read 1  /  step 4 of 4",
+    "narration": "Read one. Follow the highlighted transition from Q one to Q two. Advance the input pointer by one symbol.",
+    "minimum_seconds": 6.5,
+    "word": "1101",
+    "consumed": 3,
+    "current": "q1",
+    "step": {
+      "index": 3,
+      "symbol": "1",
+      "from": "q1",
+      "to": "q2"
+    },
+    "id": "08"
+  },
+  {
+    "kind": "result",
+    "title": "ACCEPTED",
+    "narration": "All input is consumed. The final state is Q two. It is an accepting state, and the string ends in zero one. Accepted.",
+    "minimum_seconds": 9,
+    "word": "1101",
+    "consumed": 4,
+    "current": "q2",
+    "accepted": true,
+    "sequence": [
+      "q0",
+      "q0",
+      "q0",
+      "q1",
+      "q2"
+    ],
+    "id": "09"
+  },
+  {
+    "kind": "run_start",
+    "title": "A rejected example",
+    "narration": "Now process zero one zero. We begin in Q zero, before consuming any input.",
+    "minimum_seconds": 7,
+    "word": "010",
+    "consumed": 0,
+    "current": "q0",
+    "id": "10"
+  },
+  {
+    "kind": "step",
+    "title": "Read 0  /  step 1 of 3",
+    "narration": "Read zero. Follow the highlighted transition from Q zero to Q one. Advance the input pointer by one symbol.",
+    "minimum_seconds": 6.5,
+    "word": "010",
+    "consumed": 0,
+    "current": "q0",
+    "step": {
+      "index": 0,
+      "symbol": "0",
+      "from": "q0",
+      "to": "q1"
+    },
+    "id": "11"
+  },
+  {
+    "kind": "step",
+    "title": "Read 1  /  step 2 of 3",
+    "narration": "Read one. Follow the highlighted transition from Q one to Q two. The current prefix ends in zero one, but one symbol is still unread. Do not accept yet.",
+    "minimum_seconds": 6.5,
+    "word": "010",
+    "consumed": 1,
+    "current": "q1",
+    "step": {
+      "index": 1,
+      "symbol": "1",
+      "from": "q1",
+      "to": "q2"
+    },
+    "id": "12"
+  },
+  {
+    "kind": "step",
+    "title": "Read 0  /  step 3 of 3",
+    "narration": "Read zero. Follow the highlighted transition from Q two to Q one. The final zero moves us out of the accepting state.",
+    "minimum_seconds": 6.5,
+    "word": "010",
+    "consumed": 2,
+    "current": "q2",
+    "step": {
+      "index": 2,
+      "symbol": "0",
+      "from": "q2",
+      "to": "q1"
+    },
+    "id": "13"
+  },
+  {
+    "kind": "result",
+    "title": "REJECTED",
+    "narration": "All input is consumed. The final state is Q one. It is not an accepting state. The string ends in one zero, so it is rejected.",
+    "minimum_seconds": 9,
+    "word": "010",
+    "consumed": 3,
+    "current": "q1",
+    "accepted": false,
+    "sequence": [
+      "q0",
+      "q1",
+      "q2",
+      "q1"
+    ],
+    "id": "14"
+  },
+  {
+    "kind": "tests",
+    "title": "Small cases matter, too.",
+    "narration": "Check the boundary cases. The empty string, zero, and one are rejected because none ends in zero one. Zero one, zero zero one, and one zero one are accepted. Reaching Q two early is not enough: the machine must finish there.",
+    "minimum_seconds": 17,
+    "id": "15"
+  },
+  {
+    "kind": "ending",
+    "title": "The last state tells the story.",
+    "narration": "The D F A consumes one symbol per step. The highlighted arrow shows the transition, and the input pointer shows progress. After the final symbol, accept exactly when the current state is Q two. That is how this machine recognises every binary string ending in zero one.",
+    "minimum_seconds": 19,
+    "id": "16"
+  }
+]

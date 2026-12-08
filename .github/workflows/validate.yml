@@ -1,0 +1,17 @@
+name: Validate DFA
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  exhaustive-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Check every binary input through length 11
+        run: python -c "from make_video import validate; print(f'{validate()} binary cases passed')"

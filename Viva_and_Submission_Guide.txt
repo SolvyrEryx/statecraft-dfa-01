@@ -1,0 +1,79 @@
+ANIMATED DFA: BINARY STRINGS ENDING IN 01
+Rahul J | 1CR24AD092 | Individual animated video
+
+VIDEO
+output/Rahul_J_1CR24AD092_DFA_Animation.mp4
+1920 x 1080, 30 fps, approximately 3 minutes 51 seconds.
+Original programmatically drawn animation with local computer-generated
+Microsoft Zira narration. No downloaded project or stock video is used.
+
+LANGUAGE AND FORMAL DEFINITION
+L = all binary strings whose final two symbols are 01.
+Q = {q0, q1, q2}; alphabet = {0,1}; start = q0; F = {q2}.
+The empty string is written epsilon and is rejected.
+
+              Read 0    Read 1
+q0 (start)    q1        q0
+q1            q1        q2
+q2 (accept)   q1        q0
+
+STATE MEANINGS
+q0: The prefix read so far ends in neither 0 nor 01. Initially no input
+    has been consumed.
+q1: The prefix read so far ends in 0.
+q2: The prefix read so far ends in 01.
+The double circle marks q2 as accepting. Acceptance is decided only after
+all input has been read. A green state shows the current state; an orange
+arrow shows the transition; green input tiles have been consumed.
+
+EXAMPLES TO EXPLAIN IN THE VIVA
+1101: q0 --1--> q0 --1--> q0 --0--> q1 --1--> q2. ACCEPT.
+010:  q0 --0--> q1 --1--> q2 --0--> q1. REJECT.
+Although 010 visits q2, its last symbol moves it to q1 before input ends.
+Boundary cases: empty, 0, 1 reject; 01, 001, 101 accept.
+
+SHORT VIVA QUESTIONS
+What makes it deterministic?
+Exactly one next state exists for every state and each input symbol.
+
+Why does q2 go to q1 on 0?
+The new prefix ends in 0, which could begin a new final 01.
+
+Why does q2 go to q0 on 1?
+The new prefix ends in 11; it ends in neither 0 nor 01.
+
+Does this DFA use epsilon transitions?
+No. Epsilon denotes the empty input string here. A DFA consumes exactly
+one symbol on every transition and has no epsilon transitions.
+
+Are three states necessary?
+Yes. q0 and q1 are distinguished by the continuation 1: it accepts from
+q1 but rejects from q0. q2 is distinguished from either by the empty
+continuation: q2 accepts immediately, while q0 and q1 reject. All three
+states are reachable, so this DFA is minimal.
+
+What is the running time?
+For n input symbols, n transitions: O(n) time and O(1) state memory.
+
+CHECKS
+The source tests every binary string of lengths 0 through 11, a total of
+4,095 strings, against the independent rule string.endswith('01').
+The video shows one transition per symbol and both final decisions.
+
+SOURCE / REBUILD
+Requires Windows, Python 3, Pillow, and FFmpeg on PATH.
+1. python make_video.py plan
+2. powershell -File narrate.ps1
+3. python make_video.py render
+plan.json contains the complete scene plan and narration script.
+make_video.py draws all scenes and validates the DFA.
+narrate.ps1 generates the local synthetic narration.
+
+SUBMISSION
+Upload the MP4 to Google Drive and give the required accessible link.
+Confirm the link plays for your intended viewers before submitting.
+The provided deadline is on or before 10 December 2026.
+The selection sheet required sign-in and could not be verified here;
+this video uses the chosen topic 'binary strings ending in 01'. Check
+that this topic matches your selection before submitting.
+Watch the video and rehearse the two traces above for your individual viva.
